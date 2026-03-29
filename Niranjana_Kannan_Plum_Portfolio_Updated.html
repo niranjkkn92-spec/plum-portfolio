@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niranjana Kannan — Portfolio for Plum</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Plum Brand Colors */
+  --bg:#06030f;
+  --bg-2:#0d0a1e;
+  --bg-light:#f7f4ff;
+  --ink:#ffffff;
+  --ink-soft:#e8e4f0;
+  --plum:#7c3fbf;
+  --plum-bright:#9555d4;
+  --plum-dark:#3d1d6b;
+  --plum-glow:rgba(124,63,191,0.35);
+  --lavender:#c4a0e8;
+  --lavender-dim:rgba(196,160,232,0.15);
+  --orange:#f07427;
+  --orange-dark:#d45e10;
+  --orange-glow:rgba(240,116,39,0.25);
+  --muted:rgba(232,228,240,0.6);
+  --subtle:rgba(232,228,240,0.38);
+  --line:rgba(124,63,191,0.2);
+  --line-bright:rgba(196,160,232,0.25);
+  --card:rgba(255,255,255,0.04);
+  --card-hover:rgba(255,255,255,0.07);
+  --green:#3dd68c;
+  /* Light section overrides */
+  --light-ink:#0d0a1e;
+  --light-muted:#4a3d6e;
+  --light-card:#ffffff;
+  --light-line:rgba(124,63,191,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;overflow-x:hidden}
+
+/* ── STARS BACKGROUND ── */
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:
+    radial-gradient(1px 1px at 15% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 32% 8%, rgba(196,160,232,0.9) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 48% 22%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 67% 5%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 81% 17%, rgba(196,160,232,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 9%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 7% 35%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 24% 42%, rgba(196,160,232,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 38%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 76% 31%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 44%, rgba(196,160,232,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 40% 55%, rgba(196,160,232,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 62%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 12% 68%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 72% 73%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 66%, rgba(196,160,232,0.7) 0%, transparent 100%);
+  pointer-events:none;z-index:0;opacity:0.6
+}
+
+/* ── NAVIGATION ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;height:60px;
+  background:rgba(6,3,15,0.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line-bright);
+  display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);
+  font-weight:700;text-decoration:none;letter-spacing:0.02em;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo::before{
+  content:'✦';font-size:0.75rem;color:var(--orange);
+}
+.nav-menu{display:flex;gap:0;list-style:none;align-items:center}
+.nav-menu li a{
+  display:block;padding:0 0.75rem;height:60px;line-height:60px;
+  font-size:11.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s;
+}
+.nav-menu li a:hover,.nav-menu li a.active{color:var(--lavender);border-bottom-color:var(--lavender)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:6px;margin-left:1rem;
+  padding:8px 18px;font-size:11.5px;font-weight:600;letter-spacing:0.05em;
+  text-transform:uppercase;text-decoration:none;
+  background:var(--orange);color:#fff;border-radius:4px;
+  transition:background 0.2s,transform 0.15s,box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.nav-cta:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 6px 20px var(--orange-glow)}
+.nav-cta:active{transform:translateY(0);box-shadow:none}
+
+/* ── RIPPLE BUTTON EFFECT ── */
+.btn,.ctab,.nav-cta{position:relative;overflow:hidden;cursor:pointer}
+.ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  transform:scale(0);animation:rippleOut 0.6s linear;
+  pointer-events:none;
+}
+@keyframes rippleOut{to{transform:scale(4);opacity:0}}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:13px 28px;font-size:12px;font-weight:600;letter-spacing:0.07em;
+  text-transform:uppercase;text-decoration:none;border:none;
+  border-radius:4px;transition:all 0.2s;cursor:pointer;
+}
+.btn-primary{
+  background:var(--orange);color:#fff;
+  box-shadow:0 0 0 0 var(--orange-glow);
+}
+.btn-primary:hover{
+  background:var(--orange-dark);transform:translateY(-2px);
+  box-shadow:0 8px 28px var(--orange-glow);
+}
+.btn-primary:active{transform:translateY(0);box-shadow:none}
+.btn-ghost{
+  background:transparent;color:var(--ink);
+  border:1.5px solid rgba(255,255,255,0.3);
+}
+.btn-ghost:hover{
+  background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.6);
+  transform:translateY(-2px);
+}
+.btn-ghost:active{transform:translateY(0)}
+.btn-plum{
+  background:var(--plum);color:#fff;
+  box-shadow:0 0 0 0 var(--plum-glow);
+}
+.btn-plum:hover{
+  background:var(--plum-bright);transform:translateY(-2px);
+  box-shadow:0 8px 28px var(--plum-glow);
+}
+.btn-plum:active{transform:translateY(0)}
+/* Light-section button overrides */
+.light-section .btn-ghost{
+  color:var(--light-ink);border-color:rgba(13,10,30,0.3);
+}
+.light-section .btn-ghost:hover{
+  background:rgba(13,10,30,0.06);border-color:rgba(13,10,30,0.7);
+}
+
+/* ── LAYOUT ── */
+.page{padding-top:60px;position:relative;z-index:1}
+.sec{padding:4.5rem 2.5rem}
+.sec-inner{max-width:1060px;margin:0 auto}
+.sec-tag{
+  font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:0.65rem;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-tag::before{content:'';width:22px;height:1.5px;background:var(--orange);display:inline-block;flex-shrink:0}
+.sec-h{
+  font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);
+  font-weight:700;line-height:1.16;color:var(--ink);margin-bottom:0.55rem;
+}
+.sec-h em{font-style:italic;color:var(--lavender)}
+.sec-sub{font-size:14px;color:var(--muted);max-width:600px;line-height:1.8;margin-bottom:2rem}
+/* Light overrides */
+.light-section .sec-tag{color:var(--plum)}
+.light-section .sec-tag::before{background:var(--plum)}
+.light-section .sec-h{color:var(--light-ink)}
+.light-section .sec-h em{color:var(--plum)}
+.light-section .sec-sub{color:var(--light-muted)}
+.light-section .sec-sub strong{color:var(--plum)}
+
+/* ── HERO ── */
+#hero{
+  min-height:calc(100vh - 60px);display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--line);position:relative;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,63,191,0.3) 0%, transparent 70%);
+}
+.hero-l{
+  padding:4rem 2.5rem;display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid var(--line);
+}
+.hero-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:1rem;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.hero-eyebrow::before{content:'';width:16px;height:1px;background:var(--orange);display:inline-block}
+.hero-name{
+  font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.8rem);
+  font-weight:700;line-height:1.05;color:var(--ink);margin-bottom:0.4rem;
+}
+.hero-name em{color:var(--lavender);font-style:italic}
+.hero-role{font-size:13.5px;color:var(--muted);margin-bottom:2rem;letter-spacing:0.02em}
+.hero-story{font-size:15px;color:var(--ink-soft);line-height:1.88;margin-bottom:2rem;max-width:490px}
+.hero-story strong{color:var(--lavender)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2.5rem}
+.chip{
+  font-size:11.5px;font-weight:500;padding:5px 14px;
+  border:1px solid var(--line);color:var(--muted);
+  background:rgba(255,255,255,0.03);border-radius:3px;
+  transition:all 0.2s;cursor:default;
+}
+.chip:hover{border-color:var(--lavender);color:var(--lavender)}
+.chip.hot{
+  border-color:rgba(196,160,232,0.4);color:var(--lavender);
+  background:var(--lavender-dim);
+}
+.chip.hot:hover{background:rgba(196,160,232,0.25)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* HERO RIGHT */
+.hero-r{
+  padding:4rem 2.5rem;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,rgba(124,63,191,0.1) 0%,rgba(6,3,15,0) 100%);
+}
+.hero-r-label{
+  font-size:10.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--subtle);margin-bottom:0.4rem;
+}
+.mcard{
+  background:rgba(255,255,255,0.04);border:1px solid var(--line);
+  padding:1.1rem 1.5rem;display:flex;gap:1.4rem;align-items:center;
+  transition:all 0.25s;cursor:default;border-radius:6px;
+}
+.mcard:hover{
+  background:rgba(124,63,191,0.12);border-color:var(--line-bright);
+  transform:translateX(5px);box-shadow:-3px 0 0 var(--plum-bright);
+}
+.mnum{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--orange);min-width:80px;line-height:1}
+.mlabel{font-size:13px;font-weight:600;color:var(--ink)}
+.msub{font-size:11.5px;color:var(--subtle)}
+
+/* ── STORY ── */
+#story{
+  background:linear-gradient(160deg,#10072a 0%,#060318 100%);
+  border-bottom:1px solid var(--line);
+}
+.story-grid{display:grid;grid-template-columns:1fr 0.72fr;gap:3.5rem;align-items:start}
+.story-body{font-size:14.5px;color:rgba(232,228,240,0.75);line-height:1.92}
+.story-body p{margin-bottom:1.1rem}
+.story-body strong{color:var(--ink)}
+.story-body .hl{color:var(--lavender);font-weight:600}
+.story-sidebar{display:flex;flex-direction:column;background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.srow{padding:1rem 1.4rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.srow:last-child{border-bottom:none}
+.srow-label{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--orange);margin-bottom:5px}
+.srow-val{font-size:13.5px;color:var(--ink);line-height:1.5}
+.srow-val a{color:var(--lavender);text-decoration:none}
+.srow-val a:hover{text-decoration:underline}
+.srow-val span{color:var(--subtle);font-size:12.5px}
+
+/* ── NUMBERS ── */
+#numbers{
+  background:var(--bg-2);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding-top:0;padding-bottom:0;
+}
+.numbers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.ncard{background:var(--bg-2);padding:2rem 2.2rem;transition:background 0.2s}
+.ncard:hover{background:rgba(124,63,191,0.1)}
+.ncard-num{
+  font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;
+  color:var(--orange);line-height:1;margin-bottom:0.5rem;
+}
+.ncard-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.ncard-sub{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg);border-top:1px solid var(--line)}
+.exp-timeline{display:flex;flex-direction:column;gap:0}
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;gap:2.5rem;
+  padding:2.2rem 0;border-top:1px solid rgba(255,255,255,0.06);
+}
+.exp-item:last-child{border-bottom:1px solid rgba(255,255,255,0.06)}
+.exp-period{font-size:11.5px;font-weight:600;color:var(--orange);margin-bottom:5px;letter-spacing:0.03em}
+.exp-co{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.exp-role{font-size:12px;color:var(--muted);line-height:1.45}
+.exp-story{font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:1rem}
+.exp-story strong{color:var(--lavender)}
+.exp-wins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.win{
+  background:rgba(124,63,191,0.12);border-left:3px solid var(--plum-bright);
+  padding:0.6rem 0.9rem;border-radius:0 4px 4px 0;
+}
+.win-num{font-size:13px;font-weight:700;color:var(--lavender)}
+.win-label{font-size:11.5px;color:var(--muted)}
+.exp-tags{display:flex;flex-wrap:wrap;gap:7px}
+.etag{
+  font-size:11px;font-weight:500;padding:3px 11px;
+  background:rgba(124,63,191,0.15);color:var(--lavender);border-radius:3px;
+  border:1px solid rgba(124,63,191,0.3);
+}
+
+/* ── CAMPAIGNS ── */
+#campaigns{
+  background:var(--bg-2);border-top:1px solid var(--line);
+  position:relative;
+}
+#campaigns::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--plum-bright),transparent);
+}
+.camp-tabs{display:flex;gap:3px;flex-wrap:wrap}
+.ctab{
+  padding:10px 20px;font-size:12px;font-weight:600;letter-spacing:0.05em;
+  text-transform:uppercase;border:1px solid var(--line);
+  background:transparent;color:var(--muted);
+  transition:all 0.2s;border-radius:4px 4px 0 0;border-bottom:none;
+}
+.ctab:hover{background:var(--lavender-dim);color:var(--lavender);border-color:var(--line-bright)}
+.ctab.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+.camp-body{
+  background:rgba(255,255,255,0.03);border:1px solid var(--line);
+  margin-top:0;border-radius:0 4px 4px 4px;
+}
+.cpane{display:none;padding:2.2rem}
+.cpane.active{display:grid;grid-template-columns:1.1fr 0.9fr;gap:2.5rem}
+.cp-brand{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.cp-meta{font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--orange);margin-bottom:1.1rem}
+.cp-story{font-size:13.5px;color:var(--ink-soft);line-height:1.82;margin-bottom:1.3rem}
+.cp-story strong{color:var(--lavender)}
+.cp-channels{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.5rem}
+.cch{font-size:11px;padding:4px 11px;border:1px solid var(--line);color:var(--muted);border-radius:3px;transition:all 0.15s}
+.cch:hover{border-color:var(--lavender);color:var(--lavender)}
+.cp-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cmet{background:rgba(124,63,191,0.12);border:1px solid rgba(124,63,191,0.25);padding:0.9rem 1.1rem;border-radius:6px}
+.cmet-n{font-size:1.6rem;font-family:'Playfair Display',serif;font-weight:700;color:var(--orange);line-height:1}
+.cmet-l{font-size:11.5px;color:var(--muted);margin-top:3px}
+.cp-approach-label{
+  font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--subtle);margin-bottom:1rem;padding-bottom:0.6rem;
+  border-bottom:1px solid var(--line);
+}
+.cp-steps{display:flex;flex-direction:column;gap:0}
+.cp-step{display:flex;gap:1rem;padding:0.8rem 0;border-bottom:1px solid rgba(255,255,255,0.05);align-items:flex-start}
+.cp-step:last-child{border-bottom:none}
+.cp-step-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--orange);
+  flex-shrink:0;margin-top:6px;box-shadow:0 0 6px var(--orange-glow);
+}
+.cp-step-text{font-size:13px;color:var(--muted);line-height:1.65}
+.cp-step-text strong{color:var(--ink);font-weight:600}
+
+/* ── PLUM FIT ── */
+#fit{
+  background:linear-gradient(160deg,#10072a 0%,#060318 100%);
+  border-top:1px solid var(--line);
+}
+.fit-intro{font-size:14px;color:var(--muted);max-width:640px;line-height:1.82;margin-bottom:2.5rem}
+.fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fcard{
+  background:rgba(255,255,255,0.04);padding:1.7rem 1.8rem;
+  border:1px solid var(--line);border-radius:8px;
+  transition:all 0.25s;
+}
+.fcard:hover{background:rgba(124,63,191,0.12);border-color:var(--line-bright);transform:translateY(-3px)}
+.fcard-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+.fcard-title{font-size:13px;font-weight:600;color:var(--ink)}
+.fcard-pct{font-size:14px;font-weight:700;color:var(--orange)}
+.fcard-bar{height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-bottom:0.9rem}
+.fcard-fill{height:100%;background:linear-gradient(90deg,var(--plum-bright),var(--lavender));border-radius:2px;width:0;transition:width 1.4s cubic-bezier(0.4,0,0.2,1)}
+.fcard-body{font-size:12.5px;color:var(--muted);line-height:1.72}
+.fcard-body strong{color:var(--ink-soft)}
+.plum-badge{
+  display:inline-block;font-size:10px;font-weight:600;
+  padding:3px 9px;background:rgba(240,116,39,0.18);
+  color:var(--orange);border-radius:3px;margin-top:8px;
+  border:1px solid rgba(240,116,39,0.3);
+}
+
+/* ── SKILLS ── */
+#skills{
+  background:var(--bg-light);border-top:1px solid rgba(124,63,191,0.15);
+}
+#skills .sec-tag{color:var(--plum)}
+#skills .sec-tag::before{background:var(--plum)}
+#skills .sec-h{color:var(--light-ink)}
+#skills .sec-h em{color:var(--plum)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(124,63,191,0.12)}
+.skblock{background:var(--light-card);padding:1.7rem 1.9rem}
+.skblock-title{
+  font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--plum);margin-bottom:1rem;padding-bottom:0.65rem;
+  border-bottom:1px solid rgba(124,63,191,0.15);
+}
+.sk-pills{display:flex;flex-wrap:wrap;gap:7px}
+.sk-pill{
+  font-size:12px;padding:5px 12px;background:#f0ebf9;color:var(--light-ink);
+  border-radius:3px;transition:all 0.15s;cursor:default;border:1px solid transparent;
+}
+.sk-pill:hover{background:var(--plum);color:#fff}
+.sk-pill.key{
+  background:rgba(124,63,191,0.1);color:var(--plum);
+  border-color:rgba(124,63,191,0.3);font-weight:600;
+}
+
+/* ── HEALTHCARE ── */
+#healthcare{background:#f9f6ff;border-top:1px solid rgba(124,63,191,0.12)}
+#healthcare .sec-tag{color:var(--plum)}
+#healthcare .sec-tag::before{background:var(--plum)}
+#healthcare .sec-h{color:var(--light-ink)}
+#healthcare .sec-h em{color:var(--plum)}
+.hc-intro{font-size:15px;color:var(--light-muted);line-height:1.88;max-width:760px;margin-bottom:2.5rem}
+.hc-intro strong{color:var(--plum)}
+.hc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(124,63,191,0.12)}
+.hcard{
+  background:var(--light-card);padding:1.7rem 1.9rem;
+  position:relative;overflow:hidden;transition:transform 0.22s;
+}
+.hcard:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,63,191,0.12)}
+.hcard::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;
+  background:linear-gradient(90deg,var(--plum),var(--lavender));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.32s;
+}
+.hcard:hover::after{transform:scaleX(1)}
+.hcard-n{
+  font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;
+  color:rgba(124,63,191,0.1);line-height:1;margin-bottom:-0.4rem;
+}
+.hcard-title{font-size:13.5px;font-weight:600;color:var(--light-ink);margin-bottom:0.5rem}
+.hcard-body{font-size:12.5px;color:var(--light-muted);line-height:1.72}
+
+/* ── AI SECTION ── */
+#ai{background:#06030f;border-top:1px solid rgba(255,255,255,0.05);position:relative}
+#ai::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+}
+.ai-intro{font-size:14.5px;color:var(--muted);line-height:1.88;max-width:680px;margin-bottom:2.5rem}
+.ai-intro strong{color:var(--ink)}
+.ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.acard{
+  background:rgba(255,255,255,0.03);padding:2rem 2.2rem;
+  border:1px solid rgba(255,255,255,0.07);border-radius:8px;
+  transition:all 0.25s;
+}
+.acard:hover{
+  background:rgba(255,255,255,0.06);border-color:rgba(240,116,39,0.3);
+  transform:translateY(-3px);box-shadow:0 8px 30px rgba(240,116,39,0.1);
+}
+.acard-head{display:flex;align-items:center;gap:12px;margin-bottom:0.8rem}
+.acard-icon{font-size:1.2rem}
+.acard-title{font-size:14px;font-weight:600;color:var(--ink)}
+.acard-body{font-size:13px;color:var(--muted);line-height:1.78;margin-bottom:0.9rem}
+.acard-stat{
+  font-size:12px;font-weight:600;color:var(--orange);
+  padding:6px 12px;background:rgba(240,116,39,0.1);
+  display:inline-block;border-radius:3px;border:1px solid rgba(240,116,39,0.25);
+}
+
+/* ── FOOTER ── */
+footer{
+  background:linear-gradient(160deg,#10072a 0%,#060318 100%);
+  color:var(--muted);padding:3rem 2.5rem;text-align:center;
+  border-top:1px solid var(--line);
+}
+.footer-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ink);margin-bottom:0.5rem}
+.footer-role{font-size:12.5px;margin-bottom:1.5rem;color:var(--muted)}
+.footer-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.footer-link{
+  color:var(--muted);text-decoration:none;font-size:13px;
+  display:flex;align-items:center;gap:7px;
+  transition:color 0.2s;padding:6px 0;
+}
+.footer-link:hover{color:var(--lavender)}
+.footer-divider{width:1px;height:16px;background:var(--line);align-self:center}
+.footer-cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(124,63,191,0.4);border-radius:2px}
+::-webkit-scrollbar-track{background:var(--bg)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 1.2rem}.nav-menu{display:none}
+  #hero{grid-template-columns:1fr}.hero-r{display:none}
+  .story-grid,.cpane.active,.fit-grid,.hc-grid,.ai-grid,.numbers-grid{grid-template-columns:1fr}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .exp-item{grid-template-columns:1fr;gap:1rem}.exp-wins{grid-template-columns:1fr}
+  .sec{padding:3.5rem 1.5rem}
+  nav .nav-cta{display:none}
+}
+@media(max-width:560px){
+  .skills-grid,.numbers-grid,.fit-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-logo" href="#hero">Niranjana Kannan</a>
+  <ul class="nav-menu">
+    <li><a href="#story">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#campaigns">Campaigns</a></li>
+    <li><a href="#fit">Plum Fit</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#healthcare">Healthcare</a></li>
+    <li><a href="#ai">AI Edge</a></li>
+  </ul>
+  <a href="mailto:niranjana.k@example.com" class="nav-cta">Contact Me ✦</a>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-l">
+    <div class="hero-eyebrow">Senior Product Marketer &middot; Healthcare &amp; HR Tech &middot; B2B2C</div>
+    <h1 class="hero-name">Niranjana<br><em>Kannan</em></h1>
+    <div class="hero-role">10+ Years &nbsp;&middot;&nbsp; Healthcare SaaS &nbsp;&middot;&nbsp; Mobile-First Lifecycle &nbsp;&middot;&nbsp; High Agency</div>
+    <p class="hero-story">I&rsquo;m a <strong>high-agency product marketer</strong> who launched a healthcare SaaS vertical from zero at Zoho &mdash; owning GTM, pricing, ICP, and lifecycle marketing end-to-end. I&rsquo;ve driven 20,000+ monthly signups through <strong>mobile-first lifecycle campaigns</strong>, built B2B2C user journeys, and translated complex healthcare workflows into revenue-driving narratives.</p>
+    <div class="hero-chips">
+      <span class="chip hot">Healthcare SaaS</span>
+      <span class="chip hot">B2B2C Marketing</span>
+      <span class="chip hot">Mobile-First Lifecycle</span>
+      <span class="chip hot">High Agency</span>
+      <span class="chip">GTM Strategy</span>
+      <span class="chip">Zoho Campaigns</span>
+      <span class="chip">ASO</span>
+      <span class="chip">User Acquisition &amp; Retention</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#fit" class="btn btn-primary">See Plum Fit &rarr;</a>
+      <a href="#experience" class="btn btn-ghost">My Work</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-r-label">Impact at a glance</div>
+    <div class="mcard"><div class="mnum">18%</div><div><div class="mlabel">Sales Win Rate Improvement</div><div class="msub">Healthcare vertical GTM &amp; positioning</div></div></div>
+    <div class="mcard"><div class="mnum">30%</div><div><div class="mlabel">YoY Subscriber Growth</div><div class="msub">20,000+ monthly signups at peak</div></div></div>
+    <div class="mcard"><div class="mnum">34%</div><div><div class="mlabel">Feature Engagement Lift</div><div class="msub">Mobile push, web notifications &amp; lifecycle</div></div></div>
+    <div class="mcard"><div class="mnum">25%</div><div><div class="mlabel">Organic Traffic Growth</div><div class="msub">#1 for 7 keywords, top-3 for 8</div></div></div>
+    <div class="mcard"><div class="mnum">1K+</div><div><div class="mlabel">Inbound Leads Generated</div><div class="msub">Healthcare vertical content &amp; GTM</div></div></div>
+    <div class="mcard"><div class="mnum">30%</div><div><div class="mlabel">Cross-sell Conversion Uplift</div><div class="msub">Zoho ecosystem co-marketing</div></div></div>
+  </div>
+</section>
+
+<!-- STORY / ABOUT -->
+<section id="story" class="sec">
+  <div class="sec-inner">
+    <div class="story-grid">
+      <div>
+        <div class="sec-tag reveal">About Me</div>
+        <h2 class="sec-h reveal">A marketer built for<br><em>exactly</em> this role</h2>
+        <div class="story-body reveal">
+          <p>I&rsquo;m a <strong>Senior Product Marketer</strong> with 10+ years of experience &mdash; and the profile that makes me unusual for a role like Plum&rsquo;s is this: I&rsquo;ve <span class="hl">actually launched a healthcare SaaS vertical from zero</span>. Not supported one. Not joined mid-stream. I owned the whole thing &mdash; ICP definition, pricing, competitive positioning, GTM execution, content, and sales enablement &mdash; with complete autonomy.</p>
+          <p>Before Zoho, I spent four years across three agencies &mdash; <strong>Lowe Lintas, Spinta Digital, and KRDS</strong> &mdash; building consumer-facing campaigns for Amazon India, Taneira by Titan, and TI Cycles. That&rsquo;s where I learned how to make products feel human to end users. At Plum, that matters: you sell to HR teams but the people who need to love the product are <strong>employees</strong>. That B2B2C challenge is exactly what I&rsquo;ve been doing.</p>
+          <p>At Zoho, I built mobile-first lifecycle campaigns using <strong>Zoho Campaigns</strong> &mdash; mobile app push notifications, web app notifications, in-app messaging, and email sequences mapped to user lifecycle stages. I drove a 34% feature engagement increase and improved subscription retention by 12&ndash;15%.</p>
+          <p>I&rsquo;m a <strong>high-agency operator</strong>. I don&rsquo;t wait for briefs. I identify the gap, build the strategy, and execute. That&rsquo;s what Plum is looking for &mdash; and it&rsquo;s how I&rsquo;ve worked my entire career.</p>
+        </div>
+        <div class="hero-cta reveal" style="margin-top:2rem">
+          <a href="#experience" class="btn btn-plum">View Experience</a>
+          <a href="#campaigns" class="btn btn-ghost">Campaign Work</a>
+        </div>
+      </div>
+      <div class="story-sidebar reveal">
+        <div class="srow"><div class="srow-label">Target Role</div><div class="srow-val">Senior Product Marketer<br><span>Plum &middot; Employee Health Benefits</span></div></div>
+        <div class="srow"><div class="srow-label">Current Role</div><div class="srow-val">Senior Product Marketer<br><span>Zoho Corporation &middot; Feb 2021 &ndash; Present</span></div></div>
+        <div class="srow"><div class="srow-label">Healthcare Experience</div><div class="srow-val">Zoho for Healthcare &mdash; Zero-to-One<br><span>GTM, ICP, Pricing, Enablement, Lifecycle</span></div></div>
+        <div class="srow"><div class="srow-label">Lifecycle Stack</div><div class="srow-val">Zoho Campaigns, Push Notifications<br><span>Web App Notifications, In-App, Email</span></div></div>
+        <div class="srow"><div class="srow-label">Location</div><div class="srow-val">Chennai &middot; Open to relocation</div></div>
+        <div class="srow"><div class="srow-label">Contact</div><div class="srow-val"><a href="mailto:niranjana.k@example.com">niranjana.k@example.com</a><br><span>+91 98406 55381</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers" class="sec" style="padding-top:0;padding-bottom:0">
+  <div class="sec-inner">
+    <div class="numbers-grid reveal">
+      <div class="ncard"><div class="ncard-num">18%</div><div class="ncard-label">Sales Win Rate Improvement</div><div class="ncard-sub">Healthcare vertical GTM &mdash; ICP, pricing tiers, positioning, and ABM campaigns for hospital and clinical enterprise buyers</div></div>
+      <div class="ncard"><div class="ncard-num">34%</div><div class="ncard-label">Feature Engagement Lift</div><div class="ncard-sub">Mobile app push notifications, web app notifications, in-app messaging, and email lifecycle via Zoho Campaigns</div></div>
+      <div class="ncard"><div class="ncard-num">30%</div><div class="ncard-label">YoY Subscriber Growth</div><div class="ncard-sub">Consolidated organic strategy combining SEO, content, social, brand positioning &mdash; 20,000+ monthly signups</div></div>
+      <div class="ncard"><div class="ncard-num">1K+</div><div class="ncard-label">Inbound Leads (Healthcare)</div><div class="ncard-sub">Built acquisition funnels from zero &mdash; web pages, onboarding journeys, social, in-product messaging, 25% organic growth</div></div>
+      <div class="ncard"><div class="ncard-num">15%</div><div class="ncard-label">Subscription Retention Gain</div><div class="ncard-sub">Proactive onboarding, customer education, and trigger-based lifecycle campaigns reduced churn</div></div>
+      <div class="ncard"><div class="ncard-num">30%</div><div class="ncard-label">Cross-sell Conversion Uplift</div><div class="ncard-sub">Orchestrated cross-product marketing within Zoho ecosystem improving overall user retention</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Career Story</div>
+    <h2 class="sec-h reveal">10 years. Every role led<br>to <em>this one.</em></h2>
+    <p class="sec-sub reveal">Healthcare SaaS. B2B2C products. Consumer brands. Agency foundations. Each role built the exact skill set Plum needs.</p>
+    <div class="exp-timeline">
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <div class="exp-period">Feb 2021 &ndash; Present</div>
+          <div class="exp-co">Zoho Corporation</div>
+          <div class="exp-role">Sr. Product Marketing Manager<br>Healthcare SaaS &middot; B2B2C Products</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-story">I operated with complete autonomy to launch <strong>Zoho for Healthcare</strong> from zero &mdash; owning ICP, pricing strategy, GTM execution, ABM, sales enablement, and lifecycle marketing. Alongside this, I ran B2B2C growth marketing for <strong>Zoho Show and WorkDrive</strong> using mobile push notifications, web notifications, and Zoho Campaigns to build user journeys from acquisition through retention. This is the closest professional analogue to what Plum needs: a healthcare PMM who can drive both HR/enterprise adoption and employee-facing engagement.</div>
+          <div class="exp-wins">
+            <div class="win"><div class="win-num">18% win rate &uarr;</div><div class="win-label">Healthcare GTM</div></div>
+            <div class="win"><div class="win-num">34%</div><div class="win-label">Feature engagement</div></div>
+            <div class="win"><div class="win-num">1,000+</div><div class="win-label">Inbound leads</div></div>
+            <div class="win"><div class="win-num">30%</div><div class="win-label">Subscriber growth</div></div>
+          </div>
+          <div class="exp-tags"><span class="etag">Healthcare SaaS GTM</span><span class="etag">Mobile-First Lifecycle</span><span class="etag">Zoho Campaigns</span><span class="etag">Push Notifications</span><span class="etag">ABM</span><span class="etag">Pricing Strategy</span><span class="etag">B2B2C</span><span class="etag">ASO</span></div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <div class="exp-period">Jul 2019 &ndash; Aug 2020</div>
+          <div class="exp-co">KRDS Digital Agency</div>
+          <div class="exp-role">Account Manager &middot; Consumer &amp; Lifestyle Brands</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-story">Managed integrated campaigns for <strong>Amazon India</strong> &mdash; festive season and Prime Day activations at scale. This is where I learned how to drive end-user behaviour through coordinated content, paid media, and influencer distribution. The skill of motivating consumer action is directly relevant to driving employee adoption of Plum&rsquo;s health benefits apps.</div>
+          <div class="exp-tags"><span class="etag">Amazon India</span><span class="etag">Consumer Campaigns</span><span class="etag">ATL &middot; BTL</span><span class="etag">Influencer</span><span class="etag">Paid Media</span></div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <div class="exp-period">Apr 2016 &ndash; Jun 2019</div>
+          <div class="exp-co">Spinta Digital</div>
+          <div class="exp-role">Brand Manager &middot; Integrated Marketing</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-story">Built 360&deg; brand campaigns for <strong>Taneira by Titan</strong> and <strong>TI Cycles</strong> &mdash; learning how to make products resonate emotionally with end users across different segments and geographies. This consumer empathy is what I bring to Plum&rsquo;s employee-facing products: making a product feel relevant to a real person&rsquo;s life, not just solve a functional need.</div>
+          <div class="exp-tags"><span class="etag">Taneira by Titan</span><span class="etag">TI Cycles</span><span class="etag">360&deg; Campaigns</span><span class="etag">ATL &middot; BTL &middot; Digital</span></div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <div class="exp-period">Aug 2015 &ndash; Feb 2016</div>
+          <div class="exp-co">Lowe Lintas</div>
+          <div class="exp-role">Project Consultant</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-story">My foundation &mdash; learning from India&rsquo;s best how to start with a human truth and build a campaign around it. The discipline of leading with insight before execution, of respecting the audience before speaking to them, is something I carry into every product marketing role.</div>
+          <div class="exp-tags"><span class="etag">ATL Campaigns</span><span class="etag">Consumer Insight</span><span class="etag">Brand Strategy</span><span class="etag">Storytelling</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns" class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Campaign Work</div>
+    <h2 class="sec-h reveal">Products I&rsquo;ve marketed<br>and <em>grown</em></h2>
+    <p class="sec-sub reveal">Select a product to see the strategy, channels, and outcomes.</p>
+    <div class="camp-tabs reveal">
+      <button class="ctab active" onclick="showCamp(this,'healthcare')">Zoho for Healthcare</button>
+      <button class="ctab" onclick="showCamp(this,'workdrive')">Zoho WorkDrive</button>
+      <button class="ctab" onclick="showCamp(this,'show')">Zoho Show</button>
+      <button class="ctab" onclick="showCamp(this,'amazon')">Amazon India</button>
+    </div>
+    <div class="camp-body">
+      <div class="cpane active" id="cp-healthcare">
+        <div>
+          <div class="cp-brand">Zoho for Healthcare</div>
+          <div class="cp-meta">Zoho Corporation &middot; 2021&ndash;Present &middot; Zero-to-One Vertical Launch</div>
+          <div class="cp-story">Launched a brand-new healthcare SaaS vertical with <strong>complete ownership</strong> &mdash; from ICP and pricing to campaign execution. This is Plum&rsquo;s closest analogue in my portfolio: a complex B2B product for healthcare buyers, with clinical decision-makers and hospital administrators as the target audience. Every PMM tool was built from scratch.</div>
+          <div class="cp-channels"><span class="cch">GTM Strategy</span><span class="cch">ABM Campaigns</span><span class="cch">Sales Enablement</span><span class="cch">Content &amp; SEO</span><span class="cch">VOC Research</span><span class="cch">In-Product Messaging</span><span class="cch">Webinars</span><span class="cch">Case Studies</span></div>
+          <div class="cp-metrics">
+            <div class="cmet"><div class="cmet-n">18%</div><div class="cmet-l">Sales win rate improvement</div></div>
+            <div class="cmet"><div class="cmet-n">1K+</div><div class="cmet-l">Inbound leads generated</div></div>
+            <div class="cmet"><div class="cmet-n">25%</div><div class="cmet-l">YoY organic traffic growth</div></div>
+            <div class="cmet"><div class="cmet-n">Zero</div><div class="cmet-l">to fully operational vertical</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="cp-approach-label">How I approached this</div>
+          <div class="cp-steps">
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>ICP &amp; pricing from scratch</strong> &mdash; defined hospital and clinical buyer segments, built pricing tier framework, mapped competitive landscape</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Clinical workflow translation</strong> &mdash; turned complex SaaS features into ROI narratives for Hospital CEOs and clinical decision-makers</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>VOC-led positioning</strong> &mdash; interviewed enterprise buyers to surface adoption barriers; fed insights to product and sales teams</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>ABM for enterprise</strong> &mdash; account-specific messaging, case study packages, and nurture flows improving demo-to-close velocity</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Full content engine</strong> &mdash; web pages, whitepapers, battlecards, sales decks, testimonial videos &mdash; all built and owned</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cpane" id="cp-workdrive">
+        <div>
+          <div class="cp-brand">Zoho WorkDrive</div>
+          <div class="cp-meta">Zoho Corporation &middot; 2021&ndash;Present &middot; B2B2C Subscription Growth</div>
+          <div class="cp-story">Led B2B2C growth and lifecycle marketing for <strong>Zoho WorkDrive</strong> &mdash; a cloud storage platform with free and paid tiers. Same category as Google One: convincing users to upgrade. I ran <strong>mobile app push notifications, web app notifications, and email lifecycle via Zoho Campaigns</strong> to build journeys from acquisition through retention.</div>
+          <div class="cp-channels"><span class="cch">Mobile Push Notifications</span><span class="cch">Web App Notifications</span><span class="cch">In-App Messaging</span><span class="cch">Zoho Campaigns</span><span class="cch">ASO</span><span class="cch">Email Journeys</span><span class="cch">Content &amp; SEO</span></div>
+          <div class="cp-metrics">
+            <div class="cmet"><div class="cmet-n">34%</div><div class="cmet-l">Feature engagement increase</div></div>
+            <div class="cmet"><div class="cmet-n">15%</div><div class="cmet-l">Subscription retention gain</div></div>
+            <div class="cmet"><div class="cmet-n">30%</div><div class="cmet-l">Cross-sell uplift</div></div>
+            <div class="cmet"><div class="cmet-n">1.5K</div><div class="cmet-l">Newsletter subscribers &mdash; week one</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="cp-approach-label">Lifecycle approach &mdash; directly relevant to Plum</div>
+          <div class="cp-steps">
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Mobile push notification strategy</strong> &mdash; push sequences mapped to user behaviour triggers for acquisition and re-engagement</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Web app notifications</strong> &mdash; coordinated with mobile push for omnichannel lifecycle coverage across devices</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Behavioural segmentation</strong> &mdash; trigger-based campaigns in Zoho Campaigns mapped to acquisition &rarr; activation &rarr; re-engagement</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Free-to-paid conversion</strong> &mdash; in-app messaging and email journeys to convert free users to paid plans</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>ASO strategy</strong> &mdash; keyword, screenshot, and ratings management improving organic Play Store and App Store discovery</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cpane" id="cp-show">
+        <div>
+          <div class="cp-brand">Zoho Show</div>
+          <div class="cp-meta">Zoho Corporation &middot; 2021&ndash;Present &middot; Freemium App Growth</div>
+          <div class="cp-story">Ran growth and lifecycle marketing for <strong>Zoho Show</strong> &mdash; a presentation app with freemium and paid subscription tiers. Drove organic acquisition through SEO and content, and ran mobile-first lifecycle campaigns to improve activation and feature adoption among free users.</div>
+          <div class="cp-channels"><span class="cch">ASO</span><span class="cch">SEO &amp; Content</span><span class="cch">In-App Messaging</span><span class="cch">Email Journeys</span><span class="cch">Social Media</span><span class="cch">Feature Campaigns</span></div>
+          <div class="cp-metrics">
+            <div class="cmet"><div class="cmet-n">30%</div><div class="cmet-l">YoY subscriber growth</div></div>
+            <div class="cmet"><div class="cmet-n">20K+</div><div class="cmet-l">Monthly signups at peak</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="cp-approach-label">How I approached this</div>
+          <div class="cp-steps">
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>SEO-led acquisition</strong> &mdash; #1 rankings for 7 priority keywords, top-3 for 8 high-intent terms, 25&ndash;30% organic traffic growth</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Feature adoption campaigns</strong> &mdash; in-app messaging and email sequences driving engagement with underused high-value features</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>ASO optimisation</strong> &mdash; App Store and Play Store keyword and screenshot strategy to grow organic downloads</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Content clustering</strong> &mdash; editorial calendar aligned to customer journeys, driving signups and MQLs through targeted content</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cpane" id="cp-amazon">
+        <div>
+          <div class="cp-brand">Amazon India</div>
+          <div class="cp-meta">KRDS Digital Agency &middot; 2019&ndash;2020 &middot; Consumer Activation Campaigns</div>
+          <div class="cp-story">Managed integrated campaigns for <strong>Amazon India</strong> &mdash; festive season and Prime Day activations at scale. Driving end-user behaviour (not just awareness) through coordinated content, paid media, and influencer distribution. The skill is directly transferable to Plum&rsquo;s employee engagement challenge.</div>
+          <div class="cp-channels"><span class="cch">ATL Activations</span><span class="cch">Paid Media</span><span class="cch">Influencer Distribution</span><span class="cch">App Traffic</span><span class="cch">Content Strategy</span></div>
+          <div class="cp-metrics">
+            <div class="cmet"><div class="cmet-n">360&deg;</div><div class="cmet-l">Full channel integration</div></div>
+            <div class="cmet"><div class="cmet-n">Peak</div><div class="cmet-l">Festive + Prime Day scale</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="cp-approach-label">How I approached this</div>
+          <div class="cp-steps">
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Seasonal strategy</strong> &mdash; campaign calendars built around India&rsquo;s festive moments with clear user journeys</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Multi-channel coordination</strong> &mdash; content, paid, and influencer teams working in parallel toward activation KPIs</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>Metro + Tier-2 relevance</strong> &mdash; distinct messaging for different audience segments across urban and smaller city users</div></div>
+            <div class="cp-step"><div class="cp-step-dot"></div><div class="cp-step-text"><strong>App-first KPIs</strong> &mdash; drove app traffic and product discovery rather than just brand metrics</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLUM FIT -->
+<section id="fit" class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Plum JD Alignment</div>
+    <h2 class="sec-h reveal">How I match what<br>Plum is <em>hiring for</em></h2>
+    <p class="fit-intro reveal">Mapped directly against Plum&rsquo;s Senior Product Marketing Manager JD &mdash; every key requirement, with specific evidence from my experience.</p>
+    <div class="fit-grid reveal">
+      <div class="fcard">
+        <div class="fcard-head"><span class="fcard-title">Healthcare / HR Tech Experience</span><span class="fcard-pct">92%</span></div>
+        <div class="fcard-bar"><div class="fcard-fill" data-w="92"></div></div>
+        <div class="fcard-body">Led zero-to-one launch of Zoho for Healthcare &mdash; owning GTM, ICP, pricing, and enablement. <strong>Plum&rsquo;s #1 preferred qualification. Direct match.</strong><div class="plum-badge">Preferred Qualification Met</div></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><span class="fcard-title">Mobile-First Lifecycle Marketing</span><span class="fcard-pct">90%</span></div>
+        <div class="fcard-bar"><div class="fcard-fill" data-w="90"></div></div>
+        <div class="fcard-body">Mobile app push, web app notifications, in-app messaging, and email via Zoho Campaigns. <strong>34% feature engagement increase, 15% retention improvement.</strong><div class="plum-badge">CleverTap/MoEngage-style stack</div></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><span class="fcard-title">B2B2C User Acquisition &amp; Retention</span><span class="fcard-pct">88%</span></div>
+        <div class="fcard-bar"><div class="fcard-fill" data-w="88"></div></div>
+        <div class="fcard-body">Drove B2B2C growth for freemium apps with 20,000+ monthly signups. Built acquisition funnels from zero. <strong>30% YoY subscriber growth.</strong></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><span class="fcard-title">GTM Strategy &amp; Product Launches</span><span class="fcard-pct">95%</span></div>
+        <div class="fcard-bar"><div class="fcard-fill" data-w="95"></div></div>
+        <div class="fcard-body">10+ product launches end-to-end &mdash; ICP, positioning, pricing, campaign creative, sales enablement. <strong>20% conversion rate improvement.</strong></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><span class="fcard-title">Sales Enablement &amp; Cross-functional</span><span class="fcard-pct">88%</span></div>
+        <div class="fcard-bar"><div class="fcard-fill" data-w="88"></div></div>
+        <div class="fcard-body">Built battlecards, whitepapers, pitch decks, and case studies enabling Hospital CEO engagements. <strong>18% win rate improvement.</strong> Partnered with Product, Sales, CS, and Design.</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-head"><span class="fcard-title">High Agency &amp; Independent Execution</span><span class="fcard-pct">95%</span></div>
+        <div class="fcard-bar"><div class="fcard-fill" data-w="95"></div></div>
+        <div class="fcard-body">Operated with <strong>full autonomy on the Zoho Healthcare vertical</strong> &mdash; no playbook, no team, built everything from scratch. Plum uses &ldquo;high agency&rdquo; 3x in the JD. This is my operating mode.<div class="plum-badge">Core Plum Value &mdash; Direct Match</div></div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;display:flex;gap:12px;flex-wrap:wrap" class="reveal">
+      <a href="mailto:niranjana.k@example.com" class="btn btn-primary">Get in Touch &rarr;</a>
+      <a href="https://linkedin.com/in/niranjana-kannan" target="_blank" class="btn btn-ghost">LinkedIn Profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Core Competencies</div>
+    <h2 class="sec-h reveal">What I <em>bring</em> to Plum</h2>
+    <div class="skills-grid reveal">
+      <div class="skblock"><div class="skblock-title">Product Marketing &amp; GTM</div><div class="sk-pills"><span class="sk-pill key">GTM Strategy</span><span class="sk-pill key">Product Launches</span><span class="sk-pill key">ICP Mapping</span><span class="sk-pill key">Pricing Strategy</span><span class="sk-pill">Positioning &amp; Messaging</span><span class="sk-pill">ABM</span><span class="sk-pill">Competitive Analysis</span><span class="sk-pill">Sales Enablement</span></div></div>
+      <div class="skblock"><div class="skblock-title">Healthcare &amp; HR Tech</div><div class="sk-pills"><span class="sk-pill key">Healthcare SaaS GTM</span><span class="sk-pill key">Clinical Buyer Personas</span><span class="sk-pill key">B2B2C Marketing</span><span class="sk-pill">Employee-Focused Products</span><span class="sk-pill">Hospital &amp; C-suite Enablement</span><span class="sk-pill">HR Tech Context</span></div></div>
+      <div class="skblock"><div class="skblock-title">Mobile-First Lifecycle</div><div class="sk-pills"><span class="sk-pill key">Mobile App Push Notifications</span><span class="sk-pill key">Web App Notifications</span><span class="sk-pill key">In-App Messaging</span><span class="sk-pill key">Zoho Campaigns</span><span class="sk-pill">Behavioural Segmentation</span><span class="sk-pill">Email Journeys</span><span class="sk-pill">ASO</span></div></div>
+      <div class="skblock"><div class="skblock-title">Growth &amp; Analytics</div><div class="sk-pills"><span class="sk-pill key">User Acquisition</span><span class="sk-pill key">Activation &amp; Retention</span><span class="sk-pill">Funnel Optimisation</span><span class="sk-pill">A/B Testing</span><span class="sk-pill">VOC Research</span><span class="sk-pill">Data-Informed Decisions</span><span class="sk-pill">SEO</span></div></div>
+      <div class="skblock"><div class="skblock-title">Content &amp; Enablement</div><div class="sk-pills"><span class="sk-pill">Copywriting</span><span class="sk-pill">Thought Leadership</span><span class="sk-pill">Case Studies</span><span class="sk-pill">Sales Decks</span><span class="sk-pill">Battlecards</span><span class="sk-pill">Whitepapers</span><span class="sk-pill">Onboarding Content</span><span class="sk-pill">Video Scripting</span></div></div>
+      <div class="skblock"><div class="skblock-title">Tools</div><div class="sk-pills"><span class="sk-pill key">Zoho Campaigns</span><span class="sk-pill">HubSpot</span><span class="sk-pill">GA4</span><span class="sk-pill">Ahrefs</span><span class="sk-pill">SEMrush</span><span class="sk-pill">Zoho Suite</span><span class="sk-pill">MailChimp</span><span class="sk-pill">Sprout Social</span><span class="sk-pill">Canva</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTHCARE -->
+<section id="healthcare" class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">Healthcare PMM Expertise</div>
+    <h2 class="sec-h reveal">Why I&rsquo;m ready for<br>Plum&rsquo;s <em>mission</em></h2>
+    <p class="hc-intro reveal">Plum is at the intersection of <strong>health insurance, HR tech, and consumer engagement</strong>. I&rsquo;ve worked at each of those intersections &mdash; and the Zoho Healthcare launch put them all together.</p>
+    <div class="hc-grid reveal">
+      <div class="hcard"><div class="hcard-n">01</div><div class="hcard-title">Zero-to-One Healthcare Vertical Launch</div><div class="hcard-body">Built Zoho&rsquo;s healthcare SaaS vertical entirely from scratch &mdash; ICP, pricing, positioning, GTM, content, enablement. I know what it means to own a healthcare product line with no playbook and full accountability.</div></div>
+      <div class="hcard"><div class="hcard-n">02</div><div class="hcard-title">Translating Clinical Complexity for Buyers</div><div class="hcard-body">Created pitch decks, whitepapers, and case studies that enabled successful engagements with Hospital CEOs and clinical decision-makers. I know how to make complex healthcare SaaS feel like the obvious choice.</div></div>
+      <div class="hcard"><div class="hcard-n">03</div><div class="hcard-title">B2B2C &mdash; HR Buyer + Employee User</div><div class="hcard-body">My Zoho work was inherently B2B2C: the buyer is a business but the end user is a clinician or employee. I&rsquo;ve navigated the distinct messaging needs of each &mdash; the same challenge Plum faces between HR teams and employee users.</div></div>
+      <div class="hcard"><div class="hcard-n">04</div><div class="hcard-title">Mobile-First Employee Engagement</div><div class="hcard-body">Built and ran mobile app push notifications and web app notifications through Zoho Campaigns. The same mechanics apply to Plum&rsquo;s employee health benefits app: reaching employees with messaging that&rsquo;s personal and timely.</div></div>
+      <div class="hcard"><div class="hcard-n">05</div><div class="hcard-title">Pricing Strategy in Healthcare</div><div class="hcard-body">Defined tier structure and pricing inputs for Zoho&rsquo;s healthcare GTM &mdash; evaluating enterprise vs SMB models and packaging for a new vertical. Healthcare pricing requires sensitivity to budget cycles and ROI framing that general SaaS pricing doesn&rsquo;t.</div></div>
+      <div class="hcard"><div class="hcard-n">06</div><div class="hcard-title">High-Agency Execution Mode</div><div class="hcard-body">At Zoho, I ran the healthcare vertical without a team, without a playbook, with full ownership. Strategy, content, campaigns, sales enablement, measurement &mdash; all simultaneously. That&rsquo;s the operating mode Plum calls &ldquo;high agency.&rdquo;</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI EDGE -->
+<section id="ai" class="sec">
+  <div class="sec-inner">
+    <div class="sec-tag reveal">The AI Edge</div>
+    <h2 class="sec-h reveal">I use AI to move faster.<br>Not just <em>talk about it.</em></h2>
+    <p class="ai-intro reveal">Most marketers talk about AI. I&rsquo;ve deployed it &mdash; to <strong>cut reporting time by 71%</strong>, build content for AI-powered search, and market AI features to everyday users. At Plum, this means faster insights, leaner operations, and content that surfaces where users actually search.</p>
+    <div class="ai-grid reveal">
+      <div class="acard"><div class="acard-head"><span class="acard-icon">&#9889;</span><span class="acard-title">Marketing Automation &amp; Efficiency</span></div><div class="acard-body">Automated competitive intelligence reports, industry briefs, and performance summaries using AI tools &mdash; cutting turnaround from 7 days to 2 days. At Plum&rsquo;s startup pace, lean operations matter as much as great campaigns.</div><div class="acard-stat">71% faster &middot; 7 days &rarr; 2 days per cycle</div></div>
+      <div class="acard"><div class="acard-head"><span class="acard-icon">&#128269;</span><span class="acard-title">AEO &mdash; Answer Engine Optimisation</span></div><div class="acard-body">Building content that surfaces in AI-powered answer engines. When someone asks &ldquo;best employee health insurance India&rdquo; in ChatGPT or Perplexity, I want Plum to be the answer that AI generates.</div><div class="acard-stat">Pioneering practitioner &middot; LLM-optimised content</div></div>
+      <div class="acard"><div class="acard-head"><span class="acard-icon">&#127757;</span><span class="acard-title">GEO &mdash; Generative Engine Optimisation</span></div><div class="acard-body">Building brand visibility in the generative AI ecosystem &mdash; ensuring Plum surfaces naturally when LLMs generate content about employee benefits, health insurance, or HR tech in India.</div><div class="acard-stat">Forward-looking &middot; Ahead of India market adoption</div></div>
+      <div class="acard"><div class="acard-head"><span class="acard-icon">&#128640;</span><span class="acard-title">Marketing AI Features to Real Users</span></div><div class="acard-body">At Zoho, I marketed AI-powered product features to everyday users &mdash; translating complex AI capabilities into simple user benefits. Plum&rsquo;s AI-driven health benefits features need the same skill: making AI feel like help, not hype.</div><div class="acard-stat">34% feature engagement increase</div></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Niranjana Kannan</div>
+  <div class="footer-role">Senior Product Marketer &middot; Healthcare &amp; HR Tech &middot; B2B2C &middot; India</div>
+  <div class="footer-links">
+    <a href="mailto:niranjana.k@example.com" class="footer-link">&#9993; niranjana.k@example.com</a>
+    <div class="footer-divider"></div>
+    <a href="tel:+919840655381" class="footer-link">&#128222; +91 98406 55381</a>
+    <div class="footer-divider"></div>
+    <a href="https://linkedin.com/in/niranjana-kannan" target="_blank" class="footer-link">&#x1F517; LinkedIn</a>
+  </div>
+  <div class="footer-cta-row">
+    <a href="mailto:niranjana.k@example.com" class="btn btn-primary">Let&rsquo;s Talk &rarr;</a>
+    <a href="#hero" class="btn btn-ghost">Back to Top &uarr;</a>
+  </div>
+</footer>
+
+<script>
+/* ── ACTIVE NAV ── */
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-menu a');
+function updateNav(){
+  let cur='';
+  secs.forEach(s=>{ if(s.getBoundingClientRect().top<=70) cur=s.id; });
+  links.forEach(a=>{ a.classList.toggle('active',a.getAttribute('href')==='#'+cur); });
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+updateNav();
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const href = a.getAttribute('href');
+    if(href==='#') return;
+    const t = document.querySelector(href);
+    if(t){ e.preventDefault(); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'}); }
+  });
+});
+
+/* ── CAMPAIGN TABS ── */
+function showCamp(btn,id){
+  document.querySelectorAll('.cpane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('cp-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── RIPPLE EFFECT ── */
+document.querySelectorAll('.btn,.ctab,.nav-cta').forEach(el=>{
+  el.addEventListener('click',function(e){
+    const r = document.createElement('span');
+    r.classList.add('ripple');
+    const rect = this.getBoundingClientRect();
+    const size = Math.max(rect.width,rect.height)*2;
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    this.appendChild(r);
+    setTimeout(()=>r.remove(),700);
+  });
+});
+
+/* ── REVEAL ON SCROLL ── */
+const revs = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('on'), i*55);
+    }
+  });
+},{threshold:0.1});
+revs.forEach(r=>ro.observe(r));
+
+/* ── ANIMATE FIT BARS ── */
+const barObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.fcard-fill').forEach(fill=>{
+        fill.style.width = fill.dataset.w+'%';
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.2});
+const fitGrid = document.querySelector('.fit-grid');
+if(fitGrid) barObs.observe(fitGrid);
+</script>
+</body>
+</html>
